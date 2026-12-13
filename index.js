@@ -17,7 +17,29 @@ const DEFAULT_TAIL_LINES = 100
 /** Filtered-away bytes needed before the original text is saved for recovery. */
 const DEFAULT_SPILL_MIN_BYTES = 1024
 /** Kill `rtk pipe` after this long; the result then falls back to the generic filter (C3). */
-const DEFAULT_PIPE_TIMEOUT_MS = 2000
+const DEFAULT_PIPE_TIMEOUT_MS = 200
+const CARGO_BUDGET_MS = 10
+
+// C6: keep suite totals, ignored tests and interleaved diagnostics verbatim.
+export function filterCargoTests(stdout) {
+  return stdout.replace(/(?:^|(?<=\n))test \S+ \.\.\. ok(?:\r?\n|$)/g, '')
+}
+
+// C2, C3: a late save cannot authorize a replacement after the deadline.
+async function saveWithinBudget(store, input, deadline) {
+  if (deadline === undefined) return store.saveText(input)
+  const remaining = deadline - performance.now()
+  if (remaining <= 0) return
+  let timer
+  try {
+    return await Promise.race([
+      new Promise(resolve => { timer = setTimeout(resolve, remaining) }),
+      store.saveText(input),
+    ])
+  } finally {
+    clearTimeout(timer)
+  }
+}
 
 /** Lines from which the rest of the text is a marker this plugin must not touch. */
 const TAIL_START = /^\[(stderr|output truncated; full output:|sandbox:|timed out after|stopped:|killed by signal:|exit code:|still running after|some output was dropped)|^\(Omitted .*Full formatted result stored at:/
@@ -117,7 +139,8 @@ export function pipeThroughRtk(filter, body, timeoutMs) {
   return new Promise((resolve) => {
     let child
     try {
-      child = execFile('rtk', ['pipe', '-f', filter], { windowsHide: true, timeout: timeoutMs, maxBuffer: 16 * 1024 * 1024 }, (error, stdout) => {
+      const timeout = Math.max(1, Math.min(DEFAULT_PIPE_TIMEOUT_MS, Math.floor(timeoutMs || DEFAULT_PIPE_TIMEOUT_MS)))
+      child = execFile('rtk', ['pipe', '-f', filter], { windowsHide: true, timeout, maxBuffer: 16 * 1024 * 1024 }, (error, stdout) => {
         if (error) return resolve({ ok: false, reason: `rtk pipe failed: ${error.message}` })
         if (stdout.length === 0) return resolve({ ok: false, reason: 'rtk pipe returned nothing' })
         resolve({ ok: true, text: stdout })
@@ -190,13 +213,10 @@ export function isUsefulSemantic(before, after) {
 }
 
 /**
- * Whether a failed run failed for a reason other than its tests. C5: a
- * compiler error before any test ran must reach the model verbatim, so the
- * generic filter runs instead of a semantic one. A test runner's own closing
- * line (`error: test failed`) is a plain test failure and is compressed.
+ * C5: classify compiler failures for callers. The hook bypasses all failures.
  * @param {string} body - the stdout body.
  * @param {boolean} failed - whether the command exited non-zero.
- * @returns {boolean} true when no semantic filter may run.
+ * @returns {boolean} true for a detected non-test failure.
  */
 export function isUnsafeFailure(body, failed) {
   if (!failed) return false
@@ -267,66 +287,75 @@ export async function* apply(ctx, config = {}) {
     try {
       if (decision.kind !== 'accept') return decision
       if (!toolSet.has(exec.name) || result.isError === true) return decision
+      const startedAt = performance.now()
+      const value = result.value
+      // C5: bypass both semantic and generic filtering on failure.
+      if (!isFilterable(value) || value.exitCode !== 0 || value.signal != null ||
+          value.timedOut || value.stopped !== undefined || value.sandbox?.denied) return decision
+      const owner = exec.agent?.session?.header?.id
+      if (!spill || !owner) return decision
       const content = decision.content ?? result.content
       if (!Array.isArray(content) || content.some((block) => block.type !== 'text')) return decision
       const text = content.map((block) => block.text).join('')
       if (text.length < minChars) return decision
-      if (!isFilterable(result.value)) return decision
-      const { head, tail } = splitTail(text)
-      if (head.length === 0) return decision
-      const value = result.value
-      // C5: the exit code is read from the canonical value, never from the text.
-      const failed = typeof value.exitCode === 'number' && value.exitCode !== 0
-      const unsafe = isUnsafeFailure(head, failed)
-      const filterName = semantic && !unsafe ? pickFilter(exec.arguments?.command, head, failed, semanticFilters) : null
+      const command = exec.arguments?.command
+      const cargo = typeof command === 'string' && SEMANTIC_FILTERS['cargo-test'].command.test(command)
+      const head = cargo ? value.stdout.text : splitTail(text).head
+      if (head.length < minChars) return decision
+      const store = ctx.get('spillStore')
+      if (!store?.saveText) return decision
+      const filterName = semantic ? pickFilter(command, head, false, semanticFilters) : null
       let outcome
       let via = 'generic'
-      if (filterName !== null) {
+      if (cargo) {
+        // C6: never let the generic line cap remove Cargo diagnostics.
+        if (filterName !== 'cargo-test' || !text.startsWith(head)) return decision
+        outcome = { text: filterCargoTests(head), elidedLines: 0 }
+        via = filterName
+      } else if (filterName !== null) {
         const started = Date.now()
         const piped = await pipeThroughRtk(filterName, head, pipeTimeoutMs)
         pipeMsTotal += Date.now() - started
         if (piped.ok && isUsefulSemantic(head, piped.text)) {
           outcome = { text: piped.text.replace(/\n+$/, ''), elidedLines: 0 }
           via = filterName
-          semanticHits += 1
         }
       }
       if (outcome === undefined) outcome = filterBody(head, options)
       if (outcome.text === head) return decision
       const removed = head.length - outcome.text.length
-      let notice = ''
-      const owner = exec.agent?.session?.header?.id
-      const store = spill && owner !== undefined ? ctx.get('spillStore') : undefined
-      if (store !== undefined && (outcome.elidedLines > 0 || removed >= spillMinBytes)) {
-        const ref = await store.saveText({
-          owner: { sessionId: owner },
-          source: { kind: 'tool', toolName: exec.name, callId: exec.callId, label: 'result' },
-          suggestedName: `${exec.name}.txt`,
-          content: text,
-        })
-        const kept = outcome.text.length
-        notice = `[rtk filter: ${head.length} -> ${kept} chars${outcome.elidedLines > 0 ? `, ${outcome.elidedLines} lines elided` : ''}${via === 'generic' ? '' : ` (${via})`}. Full output: ${ref.locator}. ${ref.retrievalHint}]`
-      }
+      // C2: below the spill threshold keep the original instead.
+      if (!outcome.elidedLines && Buffer.byteLength(head) - Buffer.byteLength(outcome.text) < spillMinBytes) return decision
+      const deadline = cargo ? startedAt + CARGO_BUDGET_MS : undefined
+      const ref = await saveWithinBudget(store, {
+        owner: { sessionId: owner },
+        source: { kind: 'tool', toolName: exec.name, callId: exec.callId, label: 'result' },
+        suggestedName: `${exec.name}.txt`,
+        content: text,
+      }, deadline)
+      if (!ref?.locator?.trim() || (cargo && performance.now() >= deadline)) return decision
+      const notice = `[rtk filter: ${head.length} -> ${outcome.text.length} chars${outcome.elidedLines > 0 ? `, ${outcome.elidedLines} lines elided` : ''}${via === 'generic' ? '' : ` (${via})`}. Full output: ${ref.locator}. ${ref.retrievalHint ?? ''}]`
       // The preserved tail is not copied into the value: the renderer rebuilds
       // the stderr section, truncation notice, sandbox notice, and exit-status
       // line from the value's own fields, so copying them would duplicate them.
-      const parts = [outcome.text, notice].filter((part) => part.length > 0)
+      const filteredText = outcome.text + (outcome.text && !outcome.text.endsWith('\n') ? '\n' : '') + notice
+      if (via !== 'generic') semanticHits += 1
       filtered += 1
       savedChars += Math.max(0, removed)
       if (logStats) ctx.logger.info(`dsh-rtk: ${exec.name}: ${head.length} -> ${outcome.text.length} chars via ${via}, ${outcome.elidedLines} lines elided`)
       // C4: a program receives the canonical value, and the pipeline refuses a
       // decision carrying both value and content. Replacing the value makes the
       // pipeline re-render the content from it, so both paths see the short text.
-      return { kind: 'accept', value: withFilteredStdout(result.value, parts.join('\n')) }
+      return { kind: 'accept', value: withFilteredStdout(value, filteredText) }
     } catch (error) {
       ctx.logger.warn(`dsh-rtk: keeping the unfiltered result: ${String(error)}`)
       return decision
     }
   })
 
-  ctx.logger.info(`dsh-rtk: filtering ${[...toolSet].join(', ') || '(no tools)'} results over ${minChars} chars${semantic ? ` with rtk pipe (${semanticFilters.join(', ')})` : ''}`)
+  ctx.logger.info(`dsh-rtk: filtering ${[...toolSet].join(', ') || '(no tools)'} results over ${minChars} chars${semantic ? ` with filters (${semanticFilters.join(', ')})` : ''}`)
   yield () => {
     dispose()
-    ctx.logger.info(`dsh-rtk: stopped after ${filtered} filtered results, ${savedChars} chars removed, ${semanticHits} via rtk pipe (${pipeMsTotal}ms total)`)
+    ctx.logger.info(`dsh-rtk: stopped after ${filtered} filtered results, ${savedChars} chars removed, ${semanticHits} semantic hits (rtk pipe: ${pipeMsTotal}ms total)`)
   }
 }

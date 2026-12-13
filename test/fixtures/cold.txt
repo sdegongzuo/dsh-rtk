@@ -1,0 +1,500 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling smallvec v1.16.6
+   Compiling windows-link v0.2.1
+   Compiling autocfg v1.5.1
+   Compiling bitflags v2.13.2
+   Compiling memchr v2.8.3
+   Compiling stable_deref_trait v1.2.1
+   Compiling foldhash v0.2.0
+   Compiling critical-section v1.2.0
+   Compiling libm v0.2.16
+   Compiling log v0.4.35
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling cfg-if v1.0.5
+   Compiling version_check v0.9.5
+   Compiling utf_types v1.0.0
+   Compiling hashbrown v0.17.2
+   Compiling windows-link v0.101.0
+   Compiling simd-adler32 v0.3.10
+   Compiling heck v0.5.0
+   Compiling zmij v1.0.23
+   Compiling crc32fast v1.5.6
+   Compiling utf8_iter v1.1.0
+   Compiling adler2 v2.0.1
+   Compiling windows-strings v0.5.1
+   Compiling windows-result v0.4.1
+   Compiling num-traits v0.2.19
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling serde_core v1.0.229
+   Compiling miniz_oxide v0.9.1
+   Compiling portable-atomic v1.15.0
+   Compiling float-cmp v0.9.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling windows-threading v0.2.1
+   Compiling icu_locale_fallback_data v2.4.0
+   Compiling strict-num v0.1.1
+   Compiling arrayref v0.3.9
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling siphasher v1.0.4
+   Compiling tinyvec v1.13.3
+   Compiling flate2 v1.1.11
+   Compiling unicode-segmentation v1.13.3
+   Compiling roxmltree v0.21.2
+   Compiling simplecss v0.2.2
+   Compiling arrayvec v0.7.9
+   Compiling linebender_resource_handle v0.1.1
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling byteorder-lite v0.1.0
+   Compiling pico-args v0.5.0
+   Compiling png v0.18.1
+   Compiling serde v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling euclid v0.22.14
+   Compiling imagesize v0.15.0
+   Compiling base64 v0.23.1
+   Compiling unicode-vo v0.1.0
+   Compiling zune-core v0.5.4
+   Compiling memmap2 v0.9.12
+   Compiling unicode-script v0.5.9
+   Compiling xmlwriter v0.1.0
+   Compiling data-url v0.3.2
+   Compiling unicode-bidi v0.3.18
+   Compiling zune-jpeg v0.5.15
+   Compiling convert_case v0.10.0
+   Compiling windows-sys v0.61.2
+   Compiling equivalent v1.0.3
+   Compiling weezl v0.1.12
+   Compiling quick-error v2.0.1
+   Compiling icu_decimal_data v2.4.0
+   Compiling unicode-xid v0.2.6
+   Compiling color_quant v1.1.0
+   Compiling image-webp v0.2.5
+   Compiling memoffset v0.9.1
+   Compiling windows-result v0.101.0
+   Compiling gif v0.14.2
+   Compiling windows-strings v0.101.0
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling pulldown-cmark v0.13.6
+   Compiling unicase v2.10.0
+   Compiling thiserror v2.0.21
+   Compiling slotmap v1.1.1
+   Compiling htmlparser v0.2.1
+   Compiling polycool v0.4.0
+   Compiling vcpkg v0.2.15
+   Compiling cc v1.12.0
+   Compiling pkg-config v0.3.34
+   Compiling kurbo v0.13.1
+   Compiling windows-sys v0.101.0
+   Compiling cfg_aliases v0.2.2
+   Compiling yazi v0.2.2
+   Compiling pxfm v0.1.30
+   Compiling zeno v0.3.3
+   Compiling synstructure v0.14.0
+   Compiling fontdb v0.24.0
+   Compiling svgtypes v0.16.2
+   Compiling windows-threading v0.101.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling percent-encoding v2.3.2
+   Compiling anyhow v1.0.105
+   Compiling anstyle v1.0.15
+   Compiling semver v1.0.28
+   Compiling winnow v1.0.5
+   Compiling utf8parse v0.2.2
+   Compiling libsqlite3-sys v0.40.0
+   Compiling once_cell_polyfill v1.70.2
+   Compiling unicode-linebreak v0.1.5
+   Compiling anstyle-wincon v3.0.12
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling anstyle-parse v1.0.1
+   Compiling rustc_version v0.4.1
+   Compiling form_urlencoded v1.2.3
+   Compiling anstyle-query v1.1.6
+   Compiling serde_spanned v1.1.3
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling hashlink v0.12.2
+   Compiling csv-core v0.1.13
+   Compiling colorchoice v1.0.6
+   Compiling windows-implement v0.60.2
+   Compiling windows-interface v0.59.3
+   Compiling derive_more-impl v2.1.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling bytemuck_derive v1.12.1
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling windows-interface v0.101.0
+   Compiling windows-core v0.62.2
+   Compiling windows-implement v0.101.0
+   Compiling fixed_decimal v0.7.3
+   Compiling strum_macros v0.28.0
+   Compiling bytemuck v1.25.2
+   Compiling windows-numerics v0.3.1
+   Compiling windows-collections v0.3.2
+   Compiling windows-future v0.3.2
+   Compiling moxcms v0.8.1
+   Compiling font-types v0.12.7
+   Compiling zerofrom v0.1.8
+   Compiling tiny-skia-path v0.12.0
+   Compiling rgb v0.8.53
+   Compiling yoke v0.8.4
+   Compiling icu_segmenter_data v2.4.0
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling windows-core v0.101.0
+   Compiling read-fonts v0.41.0
+   Compiling tiny-skia v0.12.0
+   Compiling windows v0.62.2
+   Compiling windows-time v0.101.0
+   Compiling windows-future v0.101.0
+   Compiling windows-reference v0.101.0
+   Compiling windows-numerics v0.101.0
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling windows-collections v0.101.0
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling crossbeam-epoch v0.9.21
+   Compiling fallible-iterator v0.3.0
+   Compiling ryu v1.0.23
+   Compiling parlance v0.1.2
+   Compiling chrono v0.4.45
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling windows v0.101.0
+   Compiling derive_more v2.1.1
+   Compiling csv v1.4.0
+   Compiling anstream v1.0.1
+   Compiling rusqlite v0.43.0
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling icu_provider v2.4.0
+   Compiling image v0.25.10
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_locale_fallback v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_decimal v2.4.0
+   Compiling field-offset v0.3.6
+   Compiling indexmap v2.14.2
+   Compiling crossbeam-deque v0.8.8
+   Compiling either v1.19.0
+   Compiling toml_edit v0.25.21+spec-1.1.0
+   Compiling lyon_geom v1.0.20
+   Compiling rayon-core v1.13.0
+   Compiling rustversion v1.0.23
+   Compiling skrifa v0.44.0
+   Compiling harfrust v0.12.0
+   Compiling fontique v0.12.0
+   Compiling idna_adapter v1.2.2
+   Compiling lyon_path v1.0.19
+   Compiling proc-macro-crate v3.5.0
+   Compiling icu_segmenter v2.4.0
+   Compiling itertools v0.15.0
+   Compiling parley_data v0.12.0
+   Compiling const-field-offset-macro v0.2.1
+   Compiling snafu-derive v0.8.9
+   Compiling usvg v0.49.0
+   Compiling aho-corasick v1.1.5
+   Compiling allocator-api2 v0.2.22
+   Compiling raw-window-handle v0.6.2
+   Compiling scopeguard v1.2.0
+   Compiling regex-syntax v0.8.12
+   Compiling resvg v0.49.0
+   Compiling i-slint-common v1.19.1
+   Compiling rspolib v0.1.2
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling parley_emoji v0.12.0
+   Compiling unicode-width v0.2.3
+   Compiling regex-automata v0.4.19
+   Compiling snafu v0.8.9
+   Compiling parley_engine v0.12.0
+   Compiling hashbrown v0.16.1
+   Compiling const-field-offset v0.2.1
+   Compiling num_enum_derive v0.7.6
+   Compiling idna v1.1.0
+   Compiling vtable-macro v0.5.1
+   Compiling pin-project-internal v1.2.0
+   Compiling text-size v1.1.1
+   Compiling hashbrown v0.14.5
+   Compiling lazy_static v1.5.1
+   Compiling dpi v0.1.2
+   Compiling natord v1.0.9
+   Compiling rustc-hash v1.1.0
+   Compiling i-slint-compiler v1.19.1
+   Compiling countme v3.0.1
+   Compiling annotate-snippets v0.12.18
+   Compiling num_enum v0.7.6
+   Compiling regex v1.13.2
+   Compiling rowan v0.17.0
+   Compiling crossbeam-channel v0.5.17
+   Compiling url v2.5.9
+   Compiling rayon v1.12.0
+   Compiling parley v0.12.0
+   Compiling vtable v0.5.1
+   Compiling lyon_extra v1.1.0
+   Compiling clru v0.6.3
+   Compiling swash v0.2.10
+   Compiling pin-project v1.2.0
+   Compiling lyon_algorithms v1.0.22
+   Compiling strum v0.28.0
+   Compiling i-slint-core-macros v1.19.1
+   Compiling taffy v0.15.1
+   Compiling keyboard-types v0.8.3
+   Compiling clap_lex v1.1.2
+   Compiling by_address v1.2.1
+   Compiling sys-locale v0.3.2
+   Compiling slab v0.4.12
+   Compiling smol_str v0.3.7
+   Compiling pin-project-lite v0.2.19
+   Compiling strsim v0.11.1
+   Compiling jiff-core v1.1.0
+   Compiling typed-index-collections v3.5.0
+   Compiling pin-utils v0.1.1
+   Compiling pin-weak v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling spin_on v0.1.1
+   Compiling clap_builder v4.6.10
+   Compiling windows-targets v0.52.6
+   Compiling env_filter v2.1.0
+   Compiling clap_derive v4.6.9
+   Compiling winit v0.30.13
+   Compiling tracing v0.1.44
+   Compiling error-code v3.4.0
+   Compiling widestring v1.2.1
+   Compiling muda v0.21.2
+   Compiling clipboard-win v5.4.3
+   Compiling windows-sys v0.52.0
+   Compiling i-slint-backend-winit v1.19.1
+   Compiling jiff v1.1.0
+   Compiling cursor-icon v1.2.0
+   Compiling i-slint-core v1.19.1
+   Compiling windows-service v0.8.1
+   Compiling smol_str v0.2.2
+   Compiling webbrowser v1.2.8
+   Compiling arboard v3.7.0
+   Compiling softbuffer v0.4.8
+   Compiling i-slint-backend-selector v1.19.1
+   Compiling clap v4.6.10
+   Compiling scoped-tls-hkt v0.1.5
+   Compiling muda v0.22.1
+   Compiling imgref v1.12.3
+   Compiling find-stutter-service v0.1.0 (D:\Temp\rtk1213\work\crates\service)
+   Compiling tray-icon v0.28.0
+   Compiling lock_api v0.5.0
+   Compiling ctrlc v3.5.3
+   Compiling env_logger v0.11.12
+   Compiling parking_lot_core v0.10.0
+   Compiling getrandom v0.4.3
+   Compiling find-stutter v0.2.1 (D:\Temp\rtk1213\work\crates\bin)
+   Compiling parking_lot v0.13.0
+   Compiling i-slint-backend-testing v1.19.1
+   Compiling fastrand v2.5.0
+   Compiling find-stutter-core v0.1.0 (D:\Temp\rtk1213\work\crates\core)
+   Compiling tempfile v3.27.0
+   Compiling i-slint-renderer-software v1.19.1
+   Compiling find-stutter-cli v0.1.0 (D:\Temp\rtk1213\work\crates\cli)
+warning: function `paths_equal` is never used
+   --> crates\service\src\install.rs:211:4
+    |
+211 | fn paths_equal(a: &std::path::Path, b: &std::path::Path) -> bool {
+    |    ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `find-stutter-service` (lib) generated 1 warning
+warning: `find-stutter-service` (lib test) generated 1 warning (1 duplicate)
+   Compiling slint-build v1.19.1
+   Compiling find-stutter-ui v0.2.1 (D:\Temp\rtk1213\work\crates\ui)
+   Compiling slint-macros v1.19.1
+   Compiling slint v1.19.1
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\Temp\rtk1213\work\crates\ui\ui\overlay.slint:3589:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 3589 |                         y: (parent.height - 28px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\Temp\rtk1213\work\crates\ui\ui\overlay.slint:1925:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 1925 |                         y: (parent.height - 28px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\Temp\rtk1213\work\crates\ui\ui\overlay.slint:2225:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 2225 |                         y: (parent.height - 16px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\Temp\rtk1213\work\crates\ui\ui\overlay.slint:2332:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 2332 |                         y: (parent.height - 16px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\Temp\rtk1213\work\crates\ui\ui\overlay.slint:5086:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 5086 |                         y: (parent.height - 28px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: associated items `new` and `subscribe_compare` are never used
+    --> crates\ui\src\process_list.rs:3089:8
+     |
+3088 | impl SharedProcessSampler {
+     | ------------------------- associated items in this implementation
+3089 |     fn new(
+     |        ^^^
+...
+3155 |     fn subscribe_compare(self: &Arc<Self>, refresh_ms: u64) -> std::io::Result<SamplerSubscription> {
+     |        ^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `find-stutter-ui` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 38s
+     Running unittests src\lib.rs (target\debug\build\find-stutter/00ea35d97a4d763c\out\find_stutter-00ea35d97a4d763c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\find-stutter/5c16971bd3258372\out\find_stutter-5c16971bd3258372.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\find-stutter-cli/4df704408613dcbf\out\find_stutter_cli-4df704408613dcbf.exe)
+
+running 5 tests
+test compare::tests::c23_c8_excludes_self_pid_and_independent_service_boundary ... ok
+test compare::tests::c23_parse_multi_group_specs_and_durations ... ok
+test compare::tests::c23_from_window_reads_saved_snapshot ... ok
+test compare::tests::c23_headless_compare_unmatched_returns_exit_code_3 ... ok
+test compare::tests::c23_headless_compare_self_pid_outputs_structured_json ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running unittests src\lib.rs (target\debug\build\find-stutter-core/da05a681d5890155\out\find_stutter_core-da05a681d5890155.exe)
+
+running 14 tests
+test win32::process_cpu_tests::c8_c12_cpu_updates_follow_the_process_instance ... ok
+test compare::tests::c20_c21_multi_group_selection_and_total ... ok
+test compare::tests::c20_same_group_parent_child_deduplication ... ok
+test compare::tests::c22_exited_member_zeros_live_keeps_net_total_and_history ... ok
+test compare::tests::c21_staggered_peaks_are_time_aligned_for_total_and_diff ... ok
+test analytics::resource_sample_cache_tests::c2_rolling_resource_cache_reloads_the_moving_edges ... ok
+test analytics::resource_sample_cache_tests::c2_cached_resource_buckets_match_full_reads_after_new_samples_and_maintenance ... ok
+test logger::daily_traffic_cache_tests::c2_cached_traffic_matches_history_after_inserts_downsampling_and_retention ... ok
+test analytics::resource_sample_cache_tests::c2_sample_history_revision_handles_edits_deletes_and_backdated_inserts ... ok
+test logger::heartbeat_tests::c2_sample_and_heartbeat_advance_in_the_same_flush ... ok
+test analytics::resource_sample_cache_tests::c2_indexed_resource_buckets_match_grouped_utc_history ... ok
+test process_control::tests::c3_control_pipe_kills_child_process_with_clear_result ... ok
+test win32::process_cpu_tests::c4_c12_light_windows_refresh_preserves_the_full_process_rows ... ok
+test process_control::tests::c3_exited_pid_is_not_reported_as_protected ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.41s
+
+     Running unittests src\lib.rs (target\debug\build\find-stutter-service/b6cca8624e851890\out\find_stutter_service-b6cca8624e851890.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\find-stutter-service/37d33c1d537000b6\out\find_stutter_service-37d33c1d537000b6.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\find-stutter-ui/9ad22c395a673a94\out\find_stutter_ui-9ad22c395a673a94.exe)
+
+running 50 tests
+test app_split::tests::产品名归一化 ... ok
+test app_split::tests::同名合并边界保持不变 ... ok
+test app_split::tests::parent_pid_成环时终止 ... ok
+test app_split::tests::命令行工具默认继续挂靠 ... ok
+test app_split::tests::不同根目录且为图形界面则拆出 ... ok
+test app_split::tests::作业对象强绑定时不拆 ... ok
+test app_split::tests::同一产品家族跨目录继续归并 ... ok
+test app_split::tests::同一安装根目录继续归并 ... ok
+test app_split::tests::survived_记忆生效 ... ok
+test app_split::tests::寄生与入口名单 ... ok
+test app_split::tests::安装根目录跳过通用目录 ... ok
+test app_split::tests::寄生组件始终跟随宿主 ... ok
+test app_split::tests::寄生组件与系统入口不产生铁证 ... ok
+test app_split::tests::手动关系可清除 ... ok
+test app_split::tests::手动规则优先于自动判定 ... ok
+test app_split::tests::拆出的独立应用带走全部下属子树 ... ok
+test app_split::tests::父子身份比较 ... ok
+test app_split::tests::拉起两个不同产品即学成启动器 ... ok
+test app_split::tests::父进程消失而子进程存活时学到铁证 ... ok
+test app_split::tests::系统入口不吞并所启动的应用 ... ok
+test app_split::tests::自学习启动器拉起的对象一律拆开 ... ok
+test app_split::tests::身份判不出来时不拆 ... ok
+test app_split::tests::读不到或坏掉都退回默认 ... ok
+test app_split::tests::设置读写往返 ... ok
+test kernel_diag::tests::c6_system_steady_baseline_does_not_false_alarm ... ok
+test kernel_diag::tests::c6_system_growing_or_extreme_handles_triggers_alert ... ok
+test overlay::tests::c13_default_skin_smaller_area_and_larger_font ... ok
+test overlay::tests::c14_alert_bar_silent_when_running_and_visible_when_abnormal_or_paused ... ok
+test compare::tests::c18_c21_c23_ui_and_cli_snapshot_match_in_diff_and_total_modes ... ok
+test overlay::tests::c14_new_stutter_flashes_temporarily_and_clears ... ok
+test kernel_diag::tests::c7_diagnosis_distinguishes_actionable_items_and_reboot_only_drivers ... ok
+test overlay::tests::c16_overlay_surface_has_clear_contrast_against_white_background ... ok
+test process_list::tests::c5_window_rect_clamped_into_visible_work_area ... ok
+test window::tests::c15_large_window_shrinks_minimally_to_avoid_overlay ... ok
+test process_list::tests::c8_c10_c12_snapshot_membership_shares_cpu_updates_and_applies_rule_changes ... ok
+test window::tests::c15_non_overlapping_keeps_preferred_rect ... ok
+test window::tests::c15_overlapping_shifts_clear_of_overlay_inside_work_area ... ok
+test window::tests::c15_overlay_on_other_monitor_does_not_displace_window ... ok
+test window::tests::c19_bottom_edge_stays_when_overlay_grows_taller ... ok
+test window::tests::c19_left_edge_and_interior_stay_put ... ok
+test window::tests::c19_right_edge_stays_when_overlay_grows ... ok
+test process_list::tests::c4_dev_columns_data_preserved_while_idle_zeroes_muted ... ok
+test reader::tests::c14_light_poll_keeps_health_fresh_and_invalidates_on_a_commit ... ok
+test compare::tests::c21_c12_charts_render_diff_and_total_modes ... ok
+test process_list::tests::c12_compare_keeps_shared_samples_fresh_after_detail_closes ... ok
+test settings::tests::c24_about_tab_renders_aboutslint_attribution ... ok
+test kernel_diag::tests::c7_live_windows_diagnosis_collects_pool_and_handles ... ok
+test app_split::tests::c9_windows_probe_finds_a_shared_kill_on_close_job ... ok
+test compare::tests::c21_slint_software_render_compact_window_layouts ... ok
+test overlay::tests::c19_longer_traffic_figure_widens_its_column ... ok
+
+test result: ok. 50 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+   Doc-tests find_stutter
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests find_stutter_cli
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests find_stutter_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests find_stutter_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests find_stutter_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

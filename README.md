@@ -21,20 +21,20 @@ The result is replaced through the canonical `value`, not `content`: a program c
 | Level | Condition | Action | Cost |
 |---|---|---|---|
 | 1. Pass through | shorter than `minChars`, failed tool, non-text blocks, tool outside `tools` | untouched | 0 ms, no process |
-| 2. Semantic | long output, command and output shape both match a whitelisted filter (`git -C <path> log`-style global options are accepted) | `rtk pipe -f <filter>` on stdin | ~55–170 ms, one child |
+| 2. Semantic | long successful output matching command and shape | Cargo tests run in process, other filters use `rtk pipe` | Cargo budget 10 ms including storage, external timeout up to 200 ms |
 | 3. Generic | everything else, or level 2 refused/passthrough | in-process ANSI strip, progress drop, blank collapse, dedupe, line cap | 0 ms |
 
-Level 2 is refused, and level 3 runs instead, when: the command does not name the tool, the output does not look like that tool's output, the command failed and the filter is not marked safe for failure, `rtk` is missing, `rtk pipe` errors or times out, or it returned a passthrough (at least 90% of the input length). C6, C7.
+C5, C6, C7. Failed commands always pass through. Cargo tests bypass generic filtering even when semantic filtering is disabled. Other successful commands fall back to generic filtering if no filter matches or an external filter fails, times out or saves less than 10%.
 
 ### Semantic filters (measured on rtk 1.3.0)
 
 | Filter | Command | Compresses | On failure |
 |---|---|---|---|
-| `cargo-test` | `cargo test` | 300 passing lines -> 1 summary line | yes (keeps `FAILURES` block, panic location, `left/right`) |
-| `pytest` | `pytest` | 12-item session -> 1 line; failure keeps assertion + `file:line` | yes |
-| `git-diff` | `git diff` | drops `index`/`---`/`+++` headers, adds `+N -M` | yes |
+| `cargo-test` | `cargo test` | drops only explicit passing test names, keeps warnings and suite totals | no |
+| `pytest` | `pytest` | 12-item session -> 1 line | no |
+| `git-diff` | `git diff` | drops `index`/`---`/`+++` headers, adds `+N -M` | no |
 | `find` | `find`, `fd` | 200 paths -> grouped by directory with counts | no |
-| `vitest` | `vitest`, `pnpm test`, `npm test` | passing run -> `PASS (n)`; failure block not compressed | no (falls to generic) |
+| `vitest` | `vitest`, `pnpm test`, `npm test` | passing run -> `PASS (n)` | no |
 
 Passthrough filters (`grep`, `rg`, `go-test`, `tsc`, `mypy`, `ruff-check`, `git-status`) are deliberately absent: measured output equals input, so calling them only adds latency. C7. `git-log` is absent too: on a repo whose commits carry multi-paragraph bodies, rtk printed a few body lines of the newest commit with no hash, author, or date — less than the generic filter keeps. C6.
 
@@ -54,7 +54,7 @@ C5: everything from the first of these lines onward is preserved byte for byte, 
 
 ## Recovering the original
 
-C2: when lines are elided or at least `spillMinBytes` are removed, the full result is saved through `ctx.spillStore` and one line is added before the preserved tail:
+C2: each replacement requires a saved original and a retrieval path. If storage is disabled, unavailable or unsuccessful, the original stays visible. Changes below `spillMinBytes` pass through unless the generic line cap applies.
 
 ```
 [rtk filter: 6292 -> 2878 chars (cargo-test). Full output: <path>. <retrieval hint>]
@@ -76,9 +76,9 @@ The plugin declares no configuration schema, so there is no settings form. Add f
 |---|---|---|
 | `tools` | `["bash", "pwsh"]` | Tool names whose results are filtered |
 | `minChars` | `512` | Shorter results are returned untouched |
-| `semantic` | `true` | Enable level 2 (`rtk pipe`); `false` = generic filter only, never starts a process |
+| `semantic` | `true` | Enable level 2. When disabled Cargo tests pass through and other commands use generic filtering |
 | `semanticFilters` | all five | Which filters may run; e.g. `["cargo-test", "pytest"]` |
-| `pipeTimeoutMs` | `2000` | `rtk pipe` is killed after this and the generic filter runs |
+| `pipeTimeoutMs` | `200` | External filter timeout in ms, capped at 200 (C3) |
 | `maxLines` | `200` | Bodies longer than this are elided in the middle |
 | `headLines` | `100` | Lines kept at the start |
 | `tailLines` | `100` | Lines kept at the end |

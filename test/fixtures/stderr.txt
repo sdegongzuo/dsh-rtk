@@ -1,0 +1,63 @@
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\dev\cli\find-stutter\crates\ui\ui\overlay.slint:3589:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 3589 |                         y: (parent.height - 28px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\dev\cli\find-stutter\crates\ui\ui\overlay.slint:1925:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 1925 |                         y: (parent.height - 28px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\dev\cli\find-stutter\crates\ui\ui\overlay.slint:2225:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 2225 |                         y: (parent.height - 16px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\dev\cli\find-stutter\crates\ui\ui\overlay.slint:2332:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 2332 |                         y: (parent.height - 16px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: find-stutter-ui@0.2.1: The layout stretches the 'height' of this element, so 'y' can move it past the edge, consider setting its 'height' too, or using the layout's 'padding' or 'cross-axis-alignment'
+warning: find-stutter-ui@0.2.1:     --> D:\dev\cli\find-stutter\crates\ui\ui\overlay.slint:5086:28
+warning: find-stutter-ui@0.2.1:      |
+warning: find-stutter-ui@0.2.1: 5086 |                         y: (parent.height - 28px) / 2;
+warning: find-stutter-ui@0.2.1:      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: function `paths_equal` is never used
+   --> crates\service\src\install.rs:211:4
+    |
+211 | fn paths_equal(a: &std::path::Path, b: &std::path::Path) -> bool {
+    |    ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `find-stutter-service` (lib) generated 1 warning
+warning: associated items `new` and `subscribe_compare` are never used
+    --> crates\ui\src\process_list.rs:3089:8
+     |
+3088 | impl SharedProcessSampler {
+     | ------------------------- associated items in this implementation
+3089 |     fn new(
+     |        ^^^
+...
+3155 |     fn subscribe_compare(self: &Arc<Self>, refresh_ms: u64) -> std::io::Result<SamplerSubscription> {
+     |        ^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `find-stutter-ui` (lib) generated 1 warning
+warning: `find-stutter-service` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.62s
+     Running unittests src\lib.rs (target\debug\build\find-stutter/00ea35d97a4d763c\out\find_stutter-00ea35d97a4d763c.exe)
+     Running unittests src\main.rs (target\debug\build\find-stutter/5c16971bd3258372\out\find_stutter-5c16971bd3258372.exe)
+     Running unittests src\lib.rs (target\debug\build\find-stutter-cli/4df704408613dcbf\out\find_stutter_cli-4df704408613dcbf.exe)
+     Running unittests src\lib.rs (target\debug\build\find-stutter-core/da05a681d5890155\out\find_stutter_core-da05a681d5890155.exe)
+     Running unittests src\lib.rs (target\debug\build\find-stutter-service/b6cca8624e851890\out\find_stutter_service-b6cca8624e851890.exe)
+     Running unittests src\main.rs (target\debug\build\find-stutter-service/37d33c1d537000b6\out\find_stutter_service-37d33c1d537000b6.exe)
+     Running unittests src\lib.rs (target\debug\build\find-stutter-ui/9ad22c395a673a94\out\find_stutter_ui-9ad22c395a673a94.exe)
+   Doc-tests find_stutter
+   Doc-tests find_stutter_cli
+   Doc-tests find_stutter_core
+   Doc-tests find_stutter_service
+   Doc-tests find_stutter_ui
