@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Shell output filter",
+    "description": "Shortens bash and pwsh results after the command runs, before they reach the model. The command, session log, and tool card keep exactly what the model wrote; the model rewrites nothing and follows no rules. Three levels: results under 512 chars pass through untouched and start no program; long output whose command and shape both match a known tool (cargo test, pytest, git diff, find, vitest) is compressed once by rtk pipe, keeping failures, assertion locations, and the summary line, in about 55–170 ms; everything else gets the built-in generic filter (ANSI strip, progress drop, dedupe, middle elision). The stderr section and exit-code line are never changed. When content is removed, the original is saved and its path is appended so the model can read it. No settings form: to tune thresholds or disable semantic compression, edit the plugin row's config in the profile patch as the README describes."
+  }
+}

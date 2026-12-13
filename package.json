@@ -1,0 +1,42 @@
+{
+  "name": "@local/dsh-rtk",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Shortens shell tool results after the command runs: rtk pipe for known tools, generic filter otherwise, original always retrievable",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "rtk",
+    "shell",
+    "output-filter",
+    "context"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "test/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdegongzuo/dsh-rtk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sdegongzuo/dsh-rtk/issues"
+  },
+  "homepage": "https://github.com/sdegongzuo/dsh-rtk#readme"
+}

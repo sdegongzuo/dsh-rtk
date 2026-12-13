@@ -1,0 +1,6 @@
+# Bundle patch layer: the row loads the package's main entry as a Host-only
+# Cordis plugin. Add `config` fields from README.md to tune it.
+- insert:
+    - id: dsh-rtk
+      name: '@local/dsh-rtk'
+      config: {}
