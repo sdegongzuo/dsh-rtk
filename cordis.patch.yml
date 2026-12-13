@@ -2,5 +2,5 @@
 # Cordis plugin. Add `config` fields from README.md to tune it.
 - insert:
     - id: dsh-rtk
-      name: '@local/dsh-rtk'
+      name: '@sdegongzuo/dsh-rtk'
       config: {}

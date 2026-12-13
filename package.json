@@ -1,8 +1,8 @@
 {
-  "name": "@local/dsh-rtk",
+  "name": "@sdegongzuo/dsh-rtk",
   "version": "3.0.0",
-  "private": true,
   "description": "Shortens shell tool results after the command runs: rtk pipe for known tools, generic filter otherwise, original always retrievable",
+  "license": "MIT",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -24,7 +24,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "dsh": {
     "bundle": {

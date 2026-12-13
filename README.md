@@ -1,4 +1,12 @@
-# dsh-rtk
+# @sdegongzuo/dsh-rtk
+
+```
+git clone https://github.com/sdegongzuo/dsh-rtk
+```
+
+Then add `"@sdegongzuo/dsh-rtk": "link:<path to the clone>"` to the profile's
+`dependencies`, put `@sdegongzuo/dsh-rtk` in its `dsh.profile.bundles`, and run
+`pnpm install` in the profile directory.
 
 Shortens `bash` and `pwsh` results after the command has run. C1: the command, the session log, and the tool card keep exactly what the model wrote. C2: the original text stays retrievable. C3: nothing starts for short output; one `rtk pipe` may run for long output that matched a known command.
 
